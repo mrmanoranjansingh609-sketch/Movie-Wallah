@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>मूवी वाला</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0e0e12;color:#eee;font-family:Arial,sans-serif}
+header{background:#16161d;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{font-size:24px;font-weight:bold;color:#ffb400}
+header input{padding:8px 12px;border-radius:6px;border:0;width:240px;max-width:100%}
+nav{background:#1d1d27;display:flex;flex-wrap:wrap}
+nav a{color:#ddd;padding:12px 16px;text-decoration:none}
+nav a:hover{background:#ffb400;color:#000}
+h2{padding:16px;color:#ffb400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:0 16px 16px}
+.card{background:#1a1a22;border-radius:8px;overflow:hidden;position:relative}
+.poster{height:200px;background:linear-gradient(135deg,#444,#222);display:flex;align-items:center;justify-content:center;color:#888}
+.badge{position:absolute;top:8px;left:8px;background:#e50914;color:#fff;font-size:12px;padding:2px 6px;border-radius:4px}
+.info{padding:8px;font-size:14px}
+.info small{color:#999;display:block;margin-top:4px}
+.pages{text-align:center;padding:16px}
+.pages a{display:inline-block;margin:2px;padding:8px 12px;background:#1d1d27;color:#fff;text-decoration:none;border-radius:4px}
+footer{background:#16161d;text-align:center;padding:20px;color:#888}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">मूवी वाला</div>
+<input type="text" placeholder="फ़िल्म खोजें...">
+</header>
+<nav>
+<a href="#">होम</a><a href="#">बॉलीवुड</a><a href="#">हॉलीवुड</a><a href="#">साउथ हिंदी डब</a><a href="#">वेब सीरीज़</a>
+</nav>
+<h2>नई फ़िल्में</h2>
+<div class="grid" id="grid"></div>
+<div class="pages"><a href="#">1</a><a href="#">2</a><a href="#">3</a><a href="#">अगला</a></div>
+<footer>© 2026 मूवी वाला</footer>
+<script>
+const movies=[
+["फ़िल्म एक","2026","हिंदी","HD"],
+["फ़िल्म दो","2026","हिंदी","1080p"],
+["फ़िल्म तीन","2025","अंग्रेज़ी","720p"],
+["फ़िल्म चार","2025","हिंदी डब","HD"],
+["फ़िल्म पाँच","2026","हिंदी","1080p"],
+["फ़िल्म छह","2024","अंग्रेज़ी","HD"],
+["फ़िल्म सात","2026","हिंदी","720p"],
+["फ़िल्म आठ","2025","हिंदी डब","HD"]
+];
+const g=document.getElementById('grid');
+movies.forEach(m=>{
+g.innerHTML+=`<div class="card"><span class="badge">${m[3]}</span><div class="poster">पोस्टर</div><div class="info">${m[0]}<small>${m[1]} • ${m[2]}</small></div></div>`;
+});
+</script>
+</body>
+</html>
